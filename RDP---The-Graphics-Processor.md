@@ -9,3 +9,5 @@ It seems that the RDP would turn on these bits when it starts reading a display 
 
 
 There is a command busy flag, which is an indication flag that the RDP is currently executing a RDP command.
+
+The RDP can signal this status: "Start GCLK", I believe this indicates when RDP profiling can be started.  A RDP profilee would likely wait till the bit gets set, after the wait, it can write the begin timestamp, then when the profiled command finishes its execution, the profiler must wait on cmd busy to be cleared.
